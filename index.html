@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPMB SMKN 1 SIKUR</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; min-height: 100vh; display: flex; flex-direction: column; }
+        .navbar-brand { font-weight: 700; }
+        .card { border: none; box-shadow: 0 4px 10px rgba(0,0,0,0.08); border-radius: 12px; }
+        .hero-section { background: linear-gradient(135deg, #1e3c72, #2a5298); color: white; padding: 80px 0; }
+        .footer { mt-auto; }
+        .jurusan-btn { width: 100%; text-align: left; margin-bottom: 8px; justify-content: space-between; display: flex; align-items: center; }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <div class="container">
+            <a class="navbar-brand" href="#" onclick="showSection('home')"><i class="bi bi-mortarboard-fill me-2"></i>SPMB SMKN 1 SIKUR</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-item nav-link active" href="#" id="nav-home" onclick="showSection('home')">Beranda</a></li>
+                    <li class="nav-item"><a class="nav-item nav-link" href="#" id="nav-login" onclick="showSection('login')">Masuk / Daftar</a></li>
+                    <li class="nav-item"><a class="nav-item nav-link d-none" href="#" id="nav-dashboard" onclick="showSection('dashboard')">Dasbor</a></li>
+                    <li class="nav-item"><a class="nav-item nav-link d-none" href="#" id="nav-logout" onclick="handleLogout()">Keluar</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. SECTION: HOME / BERANDA -->
+    <section id="sec-home" class="container-fluid px-0">
+        <div class="hero-section text-center">
+            <div class="container">
+                <h1 class="display-4 fw-bold">Selamat Datang di Sistem Pendaftaran</h1>
+                <p class="lead text-warning fw-semibold fs-3 mt-2">SPMB SMKN 1 SIKUR TAHUN PELAJARAN 2026/2027</p>
+                <p class="mt-3">Mulai langkah pendidikan cemerlangmu bersama kami di tahun ajaran baru ini.</p>
+                <button class="btn btn-warning btn-lg fw-bold mt-3 px-4 shadow" onclick="showSection('login')">Daftar / Masuk Sekarang</button>
+            </div>
+        </div>
+        <div class="container my-5">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <i class="bi bi-file-earmark-text display-4 text-primary"></i>
+                    <h4 class="mt-3">1. Lengkapi Form Masuk</h4>
+                    <p class="text-muted">Isi berkas identitas, email, upload dokumen prasyarat, serta pilih jurusan impian Anda langsung di menu masuk.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="bi bi-shield-check display-4 text-primary"></i>
+                    <h4 class="mt-3">2. Verifikasi Data</h4>
+                    <p class="text-muted">Tim panitia akan memeriksa keabsahan berkas (SKL, KK, Raport) yang telah Anda unggah.</p>
+                </div>
+                <div class="col-md-4 mb-4">
+                    <i class="bi bi-check-circle display-4 text-primary"></i>
+                    <h4 class="mt-3">3. Pantau Kelulusan</h4>
+                    <p class="text-muted">Pantau status pendaftaran secara *real-time* melalui halaman dasbor akun Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. SECTION: MASUK / DAFTAR (DENGAN FORMULIR LENGKAP & BERKAS) -->
+    <section id="sec-login" class="container my-5 d-none">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card p-4 p-md-5">
+                    <h3 class="card-title text-center mb-2 fw-bold text-primary">Formulir Pendaftaran & Masuk</h3>
+                    <p class="text-muted text-center mb-4">Silakan isi data diri dan unggah berkas pendaftaran Anda secara lengkap di bawah ini</p>
+                    
+                    <form id="form-login" onsubmit="handleLogin(event)">
+                        
+                        <h5 class="fw-bold border-bottom pb-2 mb-3 text-secondary"><i class="bi bi-person-fill me-2"></i>Identitas Diri & Sekolah</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Nama Lengkap</label>
+                                <input type="text" id="in-nama" class="form-control" placeholder="Masukkan nama lengkap Anda" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">NISN (Nomor Induk Siswa Nasional)</label>
+                                <input type="number" id="in-nisn" class="form-control" placeholder="Contoh: 008123456" required>
+                            </div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Asal Sekolah</label>
+                                <input type="text" id="in-sekolah" class="form-control" placeholder="Contoh: SMPN 1 Sikur" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Alamat Email Aktif</label>
+                                <input type="email" id="in-email" class="form-control" placeholder="nama@email.com" required>
+                            </div>
+                        </div>
+
+                        <h5 class="fw-bold border-bottom pb-2 mb-3 mt-4 text-secondary"><i class="bi bi-mortarboard me-2"></i>Pilihan Kompetensi Keahlian (Jurusan)</h5>
+                        <div class="mb-3">
+                            <label class="form-label fw-semibold">Pilih Salah Satu Jurusan:</label>
+                            <div class="row g-2">
+                                <div class="col-md-6">
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Kuliner', this)">Kuliner <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('DKV (Desain Komunikasi Visual)', this)">DKV <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Perhotelan', this)">Perhotelan <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Teknik Grafika', this)">Teknik Grafika <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Animasi', this)">Animasi <i class="bi bi-circle"></i></button>
+                                </div>
+                                <div class="col-md-6">
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('ULW (Usaha Layanan Wisata)', this)">ULW <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Tata Busana', this)">Tata Busana <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('Tata Kecantikan', this)">Tata Kecantikan <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('K3R (Layanan Perawatan)', this)">K3R <i class="bi bi-circle"></i></button>
+                                    <button type="button" class="btn btn-outline-primary jurusan-btn" onclick="selectJurusan('KKBT', this)">KKBT <i class="bi bi-circle"></i></button>
+                                </div>
+                            </div>
+                            <!-- Input hidden untuk menampung data jurusan pilihan -->
+                            <input type="hidden" id="in-jurusan" required>
+                        </div>
+
+                        <h5 class="fw-bold border-bottom pb-2 mb-3 mt-4 text-secondary"><i class="bi bi-cloud-arrow-up me-2"></i>Upload Berkas Pendaftaran</h5>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Upload Berkas SKL (Surat Keterangan Lulus)</label>
+                                <input type="file" id="up-skl" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Upload Berkas Raport Semester Akhir</label>
+                                <input type="file" id="up-raport" class="form-control" required>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Upload Berkas KK (Kartu Keluarga)</label>
+                                <input type="file" id="up-kk" class="form-control" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-semibold">Upload Berkas KIP / PKH <span class="text-muted small">(Bila ada / Opsional)</span></label>
+                                <input type="file" id="up-kip" class="form-control">
+                            </div>
+                        </div>
+
+                        <div class="mt-4 alert alert-warning small">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>Pastikan seluruh data yang Anda masukkan sudah benar dan berkas yang diunggah valid sebelum menekan tombol Kirim Masuk.
+                        </div>
+
+                        <button type="submit" class="btn btn-success btn-lg w-100 shadow mt-3"><i class="bi bi-send-check me-2"></i>Kirim Pendaftaran & Masuk ke Dasbor</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. SECTION: DASHBOARD (PANTAU DATA SISWA) -->
+    <section id="sec-dashboard" class="container my-5 d-none">
+        <div class="row">
+            <!-- Sidebar Informasi Status -->
+            <div class="col-md-4 mb-4">
+                <div class="card p-4 text-center bg-white">
+                    <h5 class="text-muted mb-2">Selamat Datang,</h5>
+                    <h4 class="fw-bold text-dark" id="dash-siswa-nama">-</h4>
+                    <hr>
+                    <p class="mb-1 fw-bold">Status Verifikasi Berkas Anda:</p>
+                    <span id="badge-status" class="badge bg-info text-dark fs-6 p-2 mb-3">Proses Verifikasi / Review</span>
+                    <div class="alert alert-success text-start small mb-0">
+                        <i class="bi bi-check-circle-fill me-2"></i>Data Anda telah terekam di sistem penyeleksian SPMB SMKN 1 SIKUR 2026/2027. Silakan cek berkala halaman ini.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detail Data yang Dimasukkan -->
+            <div class="col-md-8">
+                <div class="card p-4">
+                    <h4 class="fw-bold mb-4 text-primary"><i class="bi bi-file-earmark-person-fill me-2"></i>Resume Data Pendaftaran Anda</h4>
+                    <table class="table table-striped table-bordered align-middle">
+                        <tr>
+                            <th width="35%">Nama Lengkap</th>
+                            <td id="res-nama">-</td>
+                        </tr>
+                        <tr>
+                            <th>NISN</th>
+                            <td id="res-nisn">-</td>
+                        </tr>
+                        <tr>
+                            <th>Asal Sekolah</th>
+                            <td id="res-sekolah">-</td>
+                        </tr>
+                        <tr>
+                            <th>Email</th>
+                            <td id="res-email">-</td>
+                        </tr>
+                        <tr>
+                            <th>Jurusan Pilihan</th>
+                            <td id="res-jurusan" class="fw-bold text-success">-</td>
+                        </tr>
+                        <tr>
+                            <th>Status Berkas (SKL, Raport, KK, KIP)</th>
+                            <td><span class="text-success"><i class="bi bi-file-check-fill me-1"></i> Berkas Berhasil Diunggah</span></td>
+                        </tr>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-dark text-white text-center py-3 mt-auto">
+        <div class="container">
+            <small>&copy; 2026 Sistem Informasi Penerimaan Siswa Baru | SMKN 1 SIKUR</small>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS Bundle -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Fungsi Pilihan Jurusan Dinamis saat tombol diklik
+        function selectJurusan(namaJurusan, element) {
+            // Reset semua warna tombol jurusan kembali ke outline awal
+            document.querySelectorAll('.jurusan-btn').forEach(btn => {
+                btn.classList.remove('btn-primary', 'text-white');
+                btn.classList.add('btn-outline-primary');
+                btn.querySelector('i').className = 'bi bi-circle';
+            });
+
+            // Set tombol yang diklik menjadi aktif (Terseleksi)
+            element.classList.remove('btn-outline-primary');
+            element.classList.add('btn-primary', 'text-white');
+            element.querySelector('i').className = 'bi bi-check-circle-fill';
+
+            // Simpan nilainya ke dalam form hidden input
+            document.getElementById('in-jurusan').value = namaJurusan;
+        }
+
+        // Fungsi Navigasi Tab Halaman
+        function showSection(section) {
+            document.getElementById('sec-home').classList.add('d-none');
+            document.getElementById('sec-login').classList.add('d-none');
+            document.getElementById('sec-dashboard').classList.add('d-none');
+            
+            document.querySelectorAll('.nav-link').forEach(nav => nav.classList.remove('active'));
+
+            if(section === 'home') {
+                document.getElementById('sec-home').classList.remove('d-none');
+                document.getElementById('nav-home').classList.add('active');
+            } else if(section === 'login') {
+                document.getElementById('sec-login').classList.remove('d-none');
+                document.getElementById('nav-login').classList.add('active');
+            } else if(section === 'dashboard') {
+                document.getElementById('sec-dashboard').classList.remove('d-none');
+                document.getElementById('nav-dashboard').classList.add('active');
+                loadDashboardData();
+            }
+        }
+
+        // Handle Pengiriman Formulir Masuk & Simpan Simulasi Ke LocalStorage
+        function handleLogin(e) {
+            e.preventDefault();
+            
+            const nama = document.getElementById('in-nama').value;
+            const nisn = document.getElementById('in-nisn').value;
+            const sekolah = document.getElementById('in-sekolah').value;
+            const email = document.getElementById('in-email').value;
+            const jurusan = document.getElementById('in-jurusan').value;
+
+            // Validasi apakah jurusan sudah diklik atau belum
+            if(!jurusan){
+                alert("Silakan klik dan pilih salah satu Jurusan terlebih dahulu!");
+                return;
+            }
+
+            // Menyusun Objek Data Registrasi sesuai Struktur Kebutuhan Database
+            const dataSiswa = {
+                nama: nama,
+                nisn: nisn,
+                sekolah: sekolah,
+                email: email,
+                jurusan: jurusan,
+                status: 'Proses Verifikasi / Review'
+            };
+
+            // Simpan Session Aktif
+            localStorage.setItem('siswaSession', JSON.stringify(dataSiswa));
+            alert('Data dan berkas pendaftaran Anda berhasil dikirim ke database SPMB SMKN 1 SIKUR!');
+            
+            toggleNavItems(true);
+            showSection('dashboard');
+        }
+
+        // Mengisi data resume di halaman Dasbor
+        function loadDashboardData() {
+            const sessionData = JSON.parse(localStorage.getItem('siswaSession'));
+            if(!sessionData) {
+                showSection('login');
+                return;
+            }
+
+            // Atur teks komponen dasbor
+            document.getElementById('dash-siswa-nama').innerText = sessionData.nama;
+            document.getElementById('res-nama').innerText = sessionData.nama;
+            document.getElementById('res-nisn').innerText = sessionData.nisn;
+            document.getElementById('res-sekolah').innerText = sessionData.sekolah;
+            document.getElementById('res-email').innerText = sessionData.email;
+            document.getElementById('res-jurusan').innerText = sessionData.jurusan;
+        }
+
+        // Mengatur Visibilitas Menu Navigasi
+        function toggleNavItems(isLoggedIn) {
+            if(isLoggedIn) {
+                document.getElementById('nav-login').classList.add('d-none');
+                document.getElementById('nav-dashboard').classList.remove('d-none');
+                document.getElementById('nav-logout').classList.remove('d-none');
+            } else {
+                document.getElementById('nav-login').classList.remove('d-none');
+                document.getElementById('nav-dashboard').classList.add('d-none');
+                document.getElementById('nav-logout').classList.add('d-none');
+            }
+        }
+
+        // Handle Fungsi Keluar (Logout)
+        function handleLogout() {
+            localStorage.removeItem('siswaSession');
+            toggleNavItems(false);
+            alert('Anda telah keluar dari sistem pendaftaran.');
+            document.getElementById('form-login').reset();
+            // Reset pilihan tombol jurusan
+            document.querySelectorAll('.jurusan-btn').forEach(btn => {
+                btn.classList.remove('btn-primary', 'text-white');
+                btn.classList.add('btn-outline-primary');
+                btn.querySelector('i').className = 'bi bi-circle';
+            });
+            document.getElementById('in-jurusan').value = "";
+            showSection('home');
+        }
+
+        // Cek status login ketika browser direfresh
+        window.onload = function() {
+            if(localStorage.getItem('siswaSession')) {
+                toggleNavItems(true);
+                showSection('dashboard');
+            }
+        }
+    </script>
+</body>
+</html>
